@@ -69,6 +69,7 @@ Then run the two notebooks in `model/`:
 
 1. **`fit_models.ipynb`** loads all the raw data into pandas dataframes, fits the mortality and fertility models to UN World Population Prospects data, and fits the migration model to the bilateral flow and World Bank GDP per capita data. Run it twice: with `CUTOFF_YEAR = 2010` to write `params_fit_to_2010.npz`, then with `CUTOFF_YEAR = 2023` to write `params.npz`. It also saves the dataframes to `data.pkl`. Each run takes under a minute.
 2. **`verify_models.ipynb`** checks the RK4 solver against exact exponential decay, smaller time steps, and global migration conservation; runs the population, mortality, fertility, and migration models fitted to 2010 forward against 2011–2023 estimates; and compares the long-run (2100) projections with the UN's.
+3. **`sensitivity_3_6.ipynb`** runs one-at-a-time +10 and -10% deterministic sensitivity tests on the fitted parameters for 2050 and 2100 (world, South Korea, and median country change) and saves `sensitivity_results.csv` and `sensitivity_2100.pdf`. It only needs the committed `params.npz` and `population_simulator.py` (no raw datasets required).
 
 The app reads `params.npz`, which is committed. `data.pkl` and `params_fit_to_2010.npz` are git-ignored.
 
