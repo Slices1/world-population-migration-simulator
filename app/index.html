@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Population Simulator</title>
+  <meta name="description" content="Project every country's population to 2100 with a stochastic age-structured model, and change its fertility, life expectancy and migration assumptions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/map">World Population &amp; Migration Simulator</a>
+    <nav class="tabs" aria-label="Views">
+      <a href="#/map" data-view="map">World map</a>
+      <a href="#/country" data-view="country">Country</a>
+    </nav>
+    <div class="search">
+      <input id="country-search" list="country-list" placeholder="Find a country…" aria-label="Find a country" autocomplete="off">
+      <datalist id="country-list"></datalist>
+    </div>
+    <button id="model-status" class="status loading" type="button" aria-describedby="status-detail">
+      <span class="dot"></span><span class="label">Loading model…</span>
+    </button>
+    <div id="status-detail" class="status-detail" role="status" hidden></div>
+  </header>
+
+  <main>
+    <section id="map-view" class="view" hidden>
+      <div class="map-controls">
+        <label>Show
+          <select id="map-metric">
+            <option value="pop">Population</option>
+            <option value="change">Change since 2023</option>
+          </select>
+        </label>
+        <div class="segmented" role="group" aria-label="Map projection">
+          <button type="button" data-projection="equalEarth" class="active">Equal Earth</button>
+          <button type="button" data-projection="mercator">Mercator</button>
+        </div>
+        <label class="check"><input type="checkbox" id="show-arcs" checked> Migration arcs</label>
+      </div>
+      <div class="map-wrap">
+        <svg id="map" role="img" aria-label="World map of population"></svg>
+        <div id="map-tooltip" class="tooltip" hidden></div>
+        <div id="map-legend" class="legend"></div>
+      </div>
+      <div class="timeline">
+        <button id="map-play" class="play" type="button" aria-label="Play">▶</button>
+        <input id="map-year" type="range" min="1950" max="2100" step="1" value="2023" aria-label="Year">
+        <output id="map-year-label" class="year-label">2023</output>
+      </div>
+      <p id="map-note" class="note"></p>
+    </section>
+
+    <section id="country-view" class="view" hidden>
+      <div class="country-head">
+        <div>
+          <h1 id="country-name">Choose a country</h1>
+          <p id="country-summary" class="summary"></p>
+        </div>
+        <div class="country-actions">
+          <div class="segmented" role="group" aria-label="Assumptions">
+            <button type="button" data-mode="un" class="active" title="Run the model on the UN's projected fertility, life expectancy and migration. Drag the points to change them.">UN assumptions (editable)</button>
+            <button type="button" data-mode="model" title="Run the model on its own fitted forecasts of fertility, mortality and migration. Drag the points to change them.">Model's own forecast (editable)</button>
+          </div>
+          <label>Uncertainty
+            <select id="ensemble-runs">
+              <option value="0">Off</option>
+              <option value="20" selected>20 runs</option>
+              <option value="50">50 runs</option>
+              <option value="100">100 runs</option>
+            </select>
+          </label>
+          <button id="run-sim" type="button" class="button primary">Run</button>
+          <button id="reset-all" type="button" class="button">Reset all</button>
+        </div>
+      </div>
+
+      <div class="country-grid">
+        <figure class="card wide">
+          <figcaption>Population</figcaption>
+          <svg id="pop-chart"></svg>
+          <div id="pop-legend" class="chart-legend"></div>
+          <div id="pop-tooltip" class="tooltip" hidden></div>
+        </figure>
+        <figure class="card">
+          <figcaption><span>Population by age, <span id="pyramid-year">2023</span></span></figcaption>
+          <svg id="pyramid"></svg>
+          <div class="timeline small">
+            <button id="pyramid-play" class="play" type="button" aria-label="Play">▶</button>
+            <input id="pyramid-slider" type="range" min="1950" max="2100" step="1" value="2023" aria-label="Pyramid year">
+          </div>
+          <div id="pyramid-legend" class="chart-legend"></div>
+        </figure>
+      </div>
+
+      <h2 class="section-title">Assumptions <span class="hint">Drag the points to change them</span></h2>
+      <div class="assumptions">
+        <figure class="card assumption" data-series="tfr">
+          <figcaption><span>Fertility rate</span><button type="button" class="link reset">Reset</button></figcaption>
+          <p class="unit">Children per woman</p>
+          <svg></svg>
+        </figure>
+        <figure class="card assumption" data-series="lifeExp">
+          <figcaption><span>Life expectancy</span><button type="button" class="link reset">Reset</button></figcaption>
+          <p class="unit">Years at birth</p>
+          <svg></svg>
+        </figure>
+        <figure class="card assumption" data-series="netMigration">
+          <figcaption><span>Net migration</span><button type="button" class="link reset">Reset</button></figcaption>
+          <p class="unit">People per year (arrivals minus departures)</p>
+          <svg></svg>
+        </figure>
+      </div>
+      <div id="assumption-legend" class="chart-legend"></div>
+      <p id="country-note" class="note"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>History 1950–2023 and the UN projection: UN World Population Prospects 2024. Migration flows: annual bilateral estimates by sex. Country shapes: Natural Earth.
+      Projections come from the team's model, run in your browser.</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
