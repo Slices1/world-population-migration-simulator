@@ -26,7 +26,7 @@ Download the datasets into `model/data/`. They total about 700 MB and are git-ig
 
 **Migration flows** from [Annual migration flow estimates by sex between all countries since 1960](https://data.humdata.org/dataset/annual-migration-flow-estimates-by-sex-between-all-countries-since-1960) (Humanitarian Data Exchange). Download `annual_flow_estimates_v1.0.csv` and rename it to `migration_flows_annual_by_sex_1960-2024.csv`. It holds people moving from each origin to each destination country, per year and sex.
 
-**GDP per capita** from the [World Bank](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) (current US$). Click "CSV" under Download, extract the zip, and keep only, or rename to `API_NY.GDP.PCAP.CD_DS2_en_csv_v2_62374.csv`. Delete the two files whose names start with `Metadata_`.
+**GDP per capita** from the [World Bank](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) (current US$). Click "CSV" under Download, extract the zip, and keep only, or rename to `API_NY.GDP.PCAP.CD_DS2_en_csv_v2_62374.csv`. Delete the two files whose names start with `Metadata_`. 
 
 **Country label points** from [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) (Admin 0 – Countries, 1:50m). Download the GeoJSON version, `ne_50m_admin_0_countries.geojson`, from the [natural-earth-vector repository](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson).
 
