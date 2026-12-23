@@ -4,7 +4,7 @@ A stochastic, age-structured model of world population and country-to-country mi
 
 Modelling and simulation coursework.
 
-**Live app:** https://slices1.github.io/world-population-migration-sim/
+**Live app:** https://slices1.github.io/world-population-migration-simulator/
 
 ## The model
 
